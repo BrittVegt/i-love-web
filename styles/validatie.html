@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validatie</title>
+</head>
+<body>
+
+<header>
+  <form>
+    <label >Zoeken </label>
+    <input required><span></span>
+    <button type="submit">Zoeken</button>
+  </form>
+</header>
+
+</body>
+</html>
+
+<style>
+input:user-valid {
+  border: 2px solid rgb(78, 158, 47);
+  background-color:  rgb(78, 158, 47);
+}
+
+input:user-invalid {
+  border: 2px solid rgb(230, 74, 22);
+}
+
+input:valid + span::before {
+  content: "check";
+  color: green;
+}
+</style>
+
+<script>
+  // stap 1: DOM element selecteren -> Verwijzen
+  const input = document.querySelector('input');
+  console.log(input)
+
+  // stap 2: event listener aanmaken --> Reageert als je op zoeken (submit) klikt
+    form.addEventListener('submit', (event) => {
+    
+  // Stap 3: form validatie uitvoeren
+   if (!form.checkValidity()) {
+    event.preventDefault();   
+
+  }
+
+});
+
+ 
+</script>
+
+
+

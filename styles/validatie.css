@@ -1,0 +1,14 @@
+input:user-valid {
+  border: 2px solid rgb(58, 166, 39);
+}
+
+input:user-invalid {
+  border: 2px solid #e01313;
+    
+}
+
+input:user-valid + span::before {
+  content: "✓";
+  color: green;
+}
+

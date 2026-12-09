@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nl">
+    <head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>Event Properties</h1>
+    <button> Button </button>
+    <button>Nog een button</button>
+    <script>
+        let Button  = document.querySelector('button');
+        let Button2  = document.querySelector('button:nth-of-type(2)');
+
+
+Button.addEventListener('click', function(Event){
+console.log(Event.screenX) //The X coordinate of the mouse pointer in screen coordinates.
+});
+
+Button2.addEventListener('click', (event) => {
+console.log(event.screenY) // The Y coordinate of the mouse pointer in screen coordinates.
+
+});
+
+Button2.addEventListener('click',(event) => {
+console.log(event.pageY) // The Y coordinate of the mouse pointer relative to the whole document.
+
+});
+
+window.addEventListener('keydown',(event) => {
+console.log(event.key) //typen in console
+
+
+});
+
+
+    </script>
+    </body>  
+</html>

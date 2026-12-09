@@ -1,0 +1,638 @@
+/* We gebruiken hier Cascade layers, wat mogelijke problemen met Specificiteit voorkomt
+   https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers
+   https://css-tricks.com/css-cascade-layers/ */
+
+@layer styleguide {
+
+    @font-face {
+        font-family: "Montserrat";
+        font-weight: 100 1000;
+        font-style: normal;
+        font-display: fallback;
+
+        /*Er zijn woff2-versies gemaakt, maar het resultaat was nog niet goed.*/
+        src:
+            url("assets/fonts/Montserrat.woff2") format("woff2"),
+            url("assets/fonts/Montserrat.ttf") format("truetype");
+    }
+
+    @font-face {
+        font-family: "Montserrat";
+        font-weight: 100 1000;
+        font-style: italic;
+        font-display: fallback;
+
+        src:
+            /*Er zijn woff2-versies gemaakt, maar het resultaat was nog niet goed.*/
+            url("assets/fonts/Montserrat-Italic.woff2") format("woff2"),
+            url("assets/fonts/Montserrat-Italic.ttf") format("truetype");
+    }
+
+    @font-face {
+        font-family: "Cherry Swash";
+        font-weight: normal;
+        font-style: normal;
+        font-display: fallback;
+
+        src:
+            url("assets/fonts/CherrySwash-Regular.woff2") format("woff2"),
+            url("assets/fonts/CherrySwash-Regular.ttf") format("truetype");
+    }
+
+    @font-face {
+        font-family: "Cherry Swash";
+        font-weight: bold;
+        font-style: normal;
+        font-display: fallback;
+
+        src:
+            url("assets/fonts/CherrySwash-Bold.woff2") format("woff2"),
+            url("assets/fonts/CherrySwash-Bold.ttf") format("truetype");
+    }
+
+    /*
+    MARK: remedie 
+    */
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    button,
+    input {
+        font-family: inherit;
+        font-size: inherit;
+    }
+
+    /* Kleuren */
+
+
+    html {
+        color-scheme: light dark;
+
+        --achtergrond-kleur-mode-licht: #F6EBDB;
+        --achtergrond-kleur-mode-donker: #72583C;
+        --achtergrond-kleur: light-dark(var(--achtergrond-kleur-mode-licht), var(--achtergrond-kleur-mode-donker));
+
+        --tekst-kleur-mode-licht: #284326;
+        --tekst-kleur-mode-donker: var(--achtergrond-kleur-mode-licht);
+        --tekst-kleur: light-dark(var(--tekst-kleur-mode-licht), var(--tekst-kleur-mode-donker));
+
+        /*TODO: De twee accentkleuren zijn nog genummerd in plaats van dat de naam beschrijft wanneer je ze moet gebruiken. */
+        --accent-kleur-1-mode-licht: #318256;
+        --accent-kleur-1-mode-donker: #A6CFA4;
+        --accent-kleur-1: light-dark(var(--accent-kleur-1-mode-licht), var(--accent-kleur-1-mode-donker));
+
+        --accent-kleur-2-mode-licht: #5C87CC;
+        --accent-kleur-2-mode-donker: #A6BDE2;
+        --accent-kleur-2: light-dark(var(--accent-kleur-2-mode-licht), var(--accent-kleur-2-mode-donker));
+
+        --lichtheid-lichtst: 90%;
+        --lichtheid-licht: 70%;
+        --lichtheid-neutraal: 50%;
+        --lichtheid-donker: 30%;
+        --lichtheid-donkerst: 15%;
+
+        --accent-kleur-1-lichtst: oklch(from var(--accent-kleur-1) var(--lichtheid-lichtst) c h);
+        --accent-kleur-1-licht: oklch(from var(--accent-kleur-1) var(--lichtheid-licht) c h);
+        --accent-kleur-1-neutraal: oklch(from var(--accent-kleur-1) var(--lichtheid-neutraal) c h);
+        --accent-kleur-1-donker: oklch(from var(--accent-kleur-1) var(--lichtheid-donker) c h);
+        --accent-kleur-1-donkerst: oklch(from var(--accent-kleur-1) var(--lichtheid-donkerst) c h);
+
+        --accent-kleur-2-lichtst: oklch(from var(--accent-kleur-2) var(--lichtheid-lichtst) c h);
+        --accent-kleur-2-licht: oklch(from var(--accent-kleur-2) var(--lichtheid-licht) c h);
+        --accent-kleur-2-neutraal: oklch(from var(--accent-kleur-2) var(--lichtheid-neutraal) c h);
+        --accent-kleur-2-donker: oklch(from var(--accent-kleur-2) var(--lichtheid-donker) c h);
+        --accent-kleur-2-donkerst: oklch(from var(--accent-kleur-2) var(--lichtheid-donkerst) c h);
+
+        --rand-straal: 1rem;
+        --afstand-normaal: 1rem;
+        --afstand-klein: 0.5rem;
+
+        /*Fallback voor wanneer de functie progress het niet doet.*/
+        --standaard-tekstgrootte: 1.1rem;
+
+        /*Hier is een voorbeeld van de functie progress. Als het scherm breder wordt, dan wordt het lettertype groter.
+        We kunnen bedenken of we dit willen en het anders weer weghalen.*/
+        --standaard-tekstgrootte: calc(1.1rem + progress(100vw, 500px, 1000px)*0.5rem);
+
+        --font-cherry: "Cherry Swash", serif;
+        --font-montserrat: "Montserrat", sans-serif;
+    }
+
+    .kleur-voorbeeld {
+        font-size: 1rem;
+    }
+
+    .kleur-voorbeeld.achtergrond-licht {
+        background-color: var(--achtergrond-kleur-mode-licht);
+        color: var(--tekst-kleur-mode-licht);
+
+        @media (prefers-color-scheme: light) {
+            outline: 2px solid var(--tekst-kleur-mode-licht);
+        }
+    }
+
+    .kleur-voorbeeld.achtergrond-donker {
+        background-color: var(--achtergrond-kleur-mode-donker);
+        color: var(--tekst-kleur-mode-donker);
+
+        @media (prefers-color-scheme: dark) {
+            outline: 2px solid var(--tekst-kleur-mode-donker);
+        }
+    }
+
+    .kleur-voorbeeld.tekst-licht {
+        background-color: var(--tekst-kleur-mode-licht);
+        color: var(--achtergrond-kleur-mode-licht);
+    }
+
+    .kleur-voorbeeld.tekst-donker {
+        background-color: var(--tekst-kleur-mode-donker);
+        color: var(--achtergrond-kleur-mode-donker);
+
+        @media (prefers-color-scheme: light) {
+            outline: 2px solid var(--tekst-kleur-mode-licht);
+        }
+    }
+
+    .kleur-voorbeeld.accent1-licht {
+        background-color: var(--accent-kleur-1-mode-licht);
+        color: white;
+    }
+
+    .kleur-voorbeeld.accent1-donker {
+        background-color: var(--accent-kleur-1-mode-donker);
+        color: white;
+    }
+
+    .kleur-voorbeeld.accent2-licht {
+        background-color: var(--accent-kleur-2-mode-licht);
+        color: white;
+    }
+
+    .kleur-voorbeeld.accent2-donker {
+        background-color: var(--accent-kleur-2-mode-donker);
+        color: white;
+    }
+
+    .kleur-voorbeeld-accent2 {
+        background-color: var(--accent-kleur-2);
+        color: light-dark(white, black);
+    }
+
+    .kleurenlijst-voorbeeld {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--afstand-klein);
+
+        &.accent1 {
+            --_kleur: var(--accent-kleur-1);
+        }
+
+        &.accent2 {
+            --_kleur: var(--accent-kleur-2);
+        }
+
+        li {
+            list-style-type: "";
+            display: grid;
+            place-items: center;
+
+            &::after {
+                width: 3rem;
+                height: 3rem;
+                background-color: oklch(from var(--_kleur) var(--_lichtheid) c h);
+                content: "";
+            }
+        }
+
+        :nth-child(1) {
+            --_lichtheid: var(--lichtheid-lichtst);
+        }
+
+        :nth-child(2) {
+            --_lichtheid: var(--lichtheid-licht);
+        }
+
+        :nth-child(3) {
+            --_lichtheid: var(--lichtheid-neutraal);
+        }
+
+        :nth-child(4) {
+            --_lichtheid: var(--lichtheid-donker);
+        }
+
+        :nth-child(5) {
+            --_lichtheid: var(--lichtheid-donkerst);
+        }
+    }
+
+    /*Foto met tekst erbij*/
+
+    .fotokaart {
+        background-color: var(--accent-kleur-1);
+        border-radius: var(--rand-straal);
+        width: fit-content;
+
+        display: grid;
+        grid-template-rows: 1fr min-content;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: var(--afstand-klein);
+        padding: var(--afstand-klein);
+
+        :nth-child(1) {
+            border-radius: var(--rand-straal);
+        }
+
+        :nth-child(2) {
+            color: light-dark(var(--achtergrond-kleur), var(--accent-kleur-1-donker));
+            padding: var(--afstand-klein);
+            border-radius: var(--rand-straal);
+            font-family: var(--font-cherry);
+        }
+    }
+
+    /* Typografie */
+
+    body {
+        font-family: var(--font-montserrat);
+        background-color: var(--achtergrond-kleur);
+        font-size: var(--standaard-tekstgrootte);
+        color: var(--tekst-kleur);
+
+        padding: var(--afstand-normaal);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-cherry);
+        /*We kunnen erover nadenken of we bold willen of normal voor font-weight.*/
+        font-weight: normal;
+    }
+
+    .grote-titel {
+        font-size: calc(2rem + progress(100vw, 500px, 1000px)*1rem);
+    }
+
+    .sectie-titel {
+        font-size: calc(1.5rem + progress(100vw, 500px, 1000px)*0.7rem);
+    }
+
+    h3 {
+        font-size: calc(1.2rem + progress(100vw, 500px, 1000px)*0.5rem);
+    }
+
+    p,
+    a,
+    label,
+    legend {
+        font-size: var(--standaard-tekstgrootte);
+        font-family: var(--font-montserrat);
+    }
+
+    p {
+        line-height: 1.4;
+        max-width: 25em;
+
+        @media (prefers-color-scheme: dark) {
+            line-height: 1.6;
+        }
+    }
+
+    p>a {
+        --_linkkleur: light-dark(var(--accent-kleur-2-neutraal), var(--accent-kleur-2-lichtst));
+
+        text-decoration-thickness: 0.15em;
+        text-underline-offset: 0.3em;
+
+        color: var(--_linkkleur);
+        border-radius: var(--rand-straal);
+
+        /*Deze verticale padding maakt het makkelijker om op de link te klikken.*/
+        padding: var(--afstand-normaal) 0;
+
+        outline: 2px solid transparent;
+        outline-offset: 5px;
+        position: relative;
+        /*Is er tekst onder of boven de link, dan maakt dit het makkelijker om de link te raken.*/
+        z-index: 1;
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: outline-color 0.3s;
+        }
+
+        &:hover,
+        &:focus {
+            outline-color: var(--_linkkleur);
+        }
+    }
+
+    .detailslijst {
+        list-style-type: "";
+        padding: 0;
+
+        &>li {
+            border-radius: var(--rand-straal);
+
+            &:nth-child(2n + 1) {
+                background-color: light-dark(var(--accent-kleur-1-lichtst), var(--accent-kleur-1-neutraal));
+            }
+
+            &:nth-child(2n) {
+                background-color: light-dark(var(--accent-kleur-2-lichtst), var(--accent-kleur-2-neutraal));
+            }
+        }
+
+        summary {
+            font-family: var(--font-cherry);
+            border-radius: var(--rand-straal);
+            padding: var(--afstand-normaal);
+
+            outline: 2px solid transparent;
+
+            &:hover,
+            &:focus {
+                outline-color: currentColor;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+                transition: outline-color 0.3s;
+            }
+
+        }
+
+        details::details-content {
+            padding-left: calc(3*var(--afstand-normaal));
+        }
+    }
+
+
+    /* Formulier elementen */
+
+    /*MARK: radiobloemen*/
+
+    @property --bloem-steel-lengte {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 0;
+    }
+
+    @property --bloem-alpha {
+        syntax: "<percentage>";
+        inherits: true;
+        initial-value: 0%;
+    }
+
+    input[type="radio"] {
+        border-radius: 0.5rem;
+        appearance: none;
+        width: 2rem;
+        height: 4rem;
+        margin: 0;
+        display: grid;
+        align-items: end;
+
+        outline: 2px solid transparent;
+
+        --bloem-stip-kleur: var(--accent-kleur-2);
+
+        label:hover>&,
+        &:focus {
+            outline-color: var(--tekst-kleur);
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            transition: --bloem-alpha 0.3s,
+                --bloem-steel-lengte 0.3s,
+                outline-color 0.3s;
+        }
+
+        &:checked {
+            --bloem-steel-lengte: 2.5rem;
+            --bloem-alpha: 100%;
+        }
+
+        background-image: linear-gradient(0deg,
+            var(--accent-kleur-1) 0 var(--bloem-steel-lengte),
+            transparent var(--bloem-steel-lengte) 4rem);
+        background-size: 0.25rem 4rem;
+        background-repeat: no-repeat;
+        background-position-x: center;
+
+        /*Dit wordt de kop van de bloem.*/
+        &::after {
+            content: "";
+            width: 2rem;
+            height: 2rem;
+
+            translate: 0 calc(0.5rem - var(--bloem-steel-lengte));
+
+            background-image:
+                radial-gradient(color-mix(var(--bloem-stip-kleur) var(--bloem-alpha), var(--tekst-kleur)) 0 0.25rem,
+                    var(--tekst-kleur) calc(0.25rem + 0.5px) 0.5rem,
+                    transparent calc(0.5rem + 1px) 100%),
+                repeating-conic-gradient(from calc(-0.5 * 3/4 * 1turn / 7),
+                    color-mix(var(--accent-kleur-2) var(--bloem-alpha), transparent) 0deg calc(3/4 * 1turn / 7),
+                    transparent calc(3/4 * 1turn / 7) calc(1turn / 7));
+
+            display: block;
+            border-radius: 50%;
+        }
+    }
+
+
+    /* navigatie icoontjes */
+
+
+    /* Zoekveld */
+
+input[type="search"] {
+    font-family: var(--font-montserrat);
+    font-size: var(--standaard-tekstgrootte);
+
+    padding: var(--afstand-klein) var(--afstand-normaal);
+    width: 100%;
+    max-width: 20em;
+
+    background-color: var(--achtergrond-kleur);
+    color: var(--tekst-kleur);
+
+    border: 2px solid var(--tekst-kleur);
+    border-radius: var(--rand-straal);
+
+    outline: 2px solid transparent;
+    outline-offset: 3px;
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: border-color 0.3s, outline-color 0.3s;
+    }
+
+    &::placeholder {
+        color: var(--tekst-kleur);
+        opacity: 0.6;
+    }
+
+    &:hover {
+        border-color: var(--accent-kleur-1);
+    }
+
+    &:focus {
+        border-color: var(--accent-kleur-2);
+        outline-color: var(--accent-kleur-2);
+    }
+
+    &::-webkit-search-cancel-button {
+        cursor: pointer;
+        filter: brightness(0.6);
+    }
+}
+
+    .navigatie-iconen {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .navigatie-iconen figure {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+    }
+
+    .navigatie-iconen img {
+        width: 4rem;
+        height: 4rem;
+        object-fit: contain;
+
+        @media (prefers-color-scheme: dark) {
+            filter: invert() contrast(80%);
+        }
+    }
+
+    .navigatie-iconen figcaption {
+        text-align: center;
+        font-size: var(--standaard-tekstgrootte);
+    }
+
+    /* navigatie bovenaan de styleguide */
+
+    .styleguide-navigatie {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .styleguide-navigatie a {
+        padding: 0.5em;
+        border: 1px solid;
+        color: inherit;
+        text-decoration: none;
+    }
+
+    .styleguide-navigatie a:hover,
+    .styleguide-navigatie a:focus {
+        text-decoration: underline;
+    }
+
+    .button-licht,
+    .button-donker {
+        padding: 0.7em 1.8em;
+        border: none;
+        border-radius: 100px;
+        font-family: var(--font-cherry);
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    .button-licht {
+        background-color: #f3e9dc;
+        color: #000;
+    }
+
+    .button-donker {
+        background-color: #604832;
+        color: #f3e9dc;
+    }
+
+    .formulier-subtitel {
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .bloem-checkbox {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        cursor: pointer;
+    }
+
+    .bloem-checkbox input {
+        position: absolute;
+        opacity: 0;
+        width: 1px;
+        height: 1px;
+    }
+
+    .checkbox-illustratie {
+        display: grid;
+        place-items: center;
+        width: 70px;
+        height: 70px;
+
+        border: 5px solid #fff9f0;
+        border-radius: 12px;
+        box-sizing: border-box;
+
+        position: relative;
+        overflow: visible;
+    }
+
+    .checkbox-illustratie svg {
+        width: 110%;
+        height: 110%;
+        overflow: visible;
+        position: absolute;
+        z-index: 1;
+    }
+
+    .bloem-lijn {
+        fill: none;
+        stroke: #a5caa0;
+        stroke-width: 17;
+        stroke-miterlimit: 10;
+
+        stroke-dasharray: 1000;
+        stroke-dashoffset: 1000;
+        transition: stroke-dashoffset 2s ease-in-out;
+    }
+
+    .bloem-checkbox input:checked+.checkbox-illustratie .bloem-lijn {
+        stroke-dashoffset: 0;
+    }
+
+    .bloem-checkbox input:focus-visible+.checkbox-illustratie {
+        outline: 3px solid #a5caa0;
+        outline-offset: 4px;
+        border-radius: 10px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .bloem-lijn {
+            transition: none;
+        }
+    }
+
+}
